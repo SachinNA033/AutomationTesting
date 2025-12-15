@@ -1,0 +1,144 @@
+Interview Questions
+
+Manual Tesing
+
+1) I have 3 years in Automation testing Experience and 1 years Manual testing overall 4 years, worked on two projects
+
+2) Challenges in Agile process 
+Ans:- Frequent change in Requirements
+      Poor documentation 
+
+3) N Number of test cases and you are executing the test case on the application so how we will ensure you tesed all the scenarios in an application,
+
+Ans:- 
+
+4) Do you have the checklist to chek th etest coverage
+
+5) What are the veries type of testing you conduted when you are doing Manuall test on Application
+
+
+6) What is integration testing
+
+7) Have you done any performance testing on Application
+
+8) What strategy you follow while designing the test cases
+
+9) did you miss any bug in 4 years?
+
+10) what are the action taken once you see the bug in the production
+
+11) when do you perform regression testing
+
+12) what are the test case you Automate in the begning
+
+13) How will identify the regreesion test cases to be executed
+Ans: knowing the impacted area 
+
+14) difference between CR (change request) and FR(Feature request)
+
+
+
+
+
+Java
+
+1) What are the concept you are using in your Framework
+
+2) Do you use collections
+
+3) What are the difference between Set and List
+
+4) What is the use of Final key word
+
+5) diff Final and Finally
+
+
+
+Coding 
+
+1) I have a 2 numbers I need to identify the largest number without using if statement
+
+
+2) Find How may character are in upper case and how many are in Lower case in a string
+
+
+Selenium
+
+1) Define WebDrive driver=new chromeDriver();
+
+2) Have you used Wait statements and why
+
+3) can you tell me some condition for ExImplicit wait
+
+4) Why we use Desired capabilities 
+
+used for Remote Execution, what type of browser OS
+
+5) What is DOM
+
+6) What is Xpath, How it works, how it will identify the element in page
+
+7) diff Absolut and Relative xpath
+
+8) Have used JavaScript Executor
+
+drag and drop element, Scroll page, Disabled element
+
+9) How do you switch the windows
+
+10) diff get window hand and get window handless
+
+11) How to find how may options are there in a drop down
+
+12) How do you perform mouse actions
+
+13) Actions is a class and Action is an Interface
+
+14) diff Hard Assert and Soft Assert
+
+15) How do you prioritize in Test NG
+
+16) If I dont give priority to some of the method will that methods Execute or Not, 
+Ans:- Yes it will Execute
+
+17) If I have given the same priority for two methods lets say I have given P=0, then which one will execute first
+Ans: in P=0 the method will be Executed based on Alphabetical order
+
+18) You have Exeuted 100 test case and few got fail, next I need to only execute failed
+In test output folder we have testng-Failed.xml file which includes only failed test case name 
+
+19) Can you Explain Hybrid Frame work explain the components
+
+this is used because its Data drive, Modular driven(we create a separate class for each module), Method driven(Since we are reusing Method)
+
+20( In Hybrid Frame work what reports have you used
+
+21) How frequenlty you run your Automation cases
+
+22) How many bugs you have found in automation
+120, personalyy I have found 35 bugs
+
+23) How many test cases you have Automated
+around 250
+
+24) How do you report the bug
+In Jira
+
+25) do you have any integration script to report bug to Jira
+its maintained by Devopsteam
+
+26) What is the use of Maven project 
+
+
+27) what are the Task you have done in jenkins
+
+
+28) How frequently you check the code in GitHub
+on daily bases
+
+29) do you know any basic GitHub commands
+
+
+
+
+

@@ -1,0 +1,1453 @@
+/*
+	1) Palindrome
+	
+	int a=122;
+	
+	String b=Integer.toString(a);
+	
+	String rev="";
+	
+	for(int i=b.length()-1; i>=0; i--) {
+		
+		rev+=b.charAt(i);
+		
+		
+	}
+	
+	if(rev.equals(b)) {
+		
+		System.out.println("Value is Palindrom");
+	}
+	else {
+		
+		System.out.println("Value is Not a Palindrom");
+	}
+	
+	*/
+		
+    //2) Find the even/odd number
+		
+	/*
+	 * int num =3;
+	 * 
+	 * if(num%2==0) {
+	 * 
+	 * System.out.println("The Number is even"); } else {
+	 * System.out.println("The number is odd"); }
+	 */
+
+
+OR
+
+        int[] a= {1,2,3,4,5,6,7,8,9};
+		
+		ArrayList<Integer> even=new ArrayList<>();
+		
+		ArrayList<Integer> odd=new ArrayList<>();
+		
+		for(int i=0; i<a.length; i++) {
+			
+			if(a[i]%2==0) {
+				
+				even.add(a[i]);
+			}
+			else {
+				odd.add(a[i]);
+			}
+			
+		}
+		System.out.println(even);
+		System.out.println(odd);
+		
+	//3) Duplicate numbers in Array
+	
+	/*
+	int[] a = {1, 3, 4, 5, 1, 2, 3};
+
+        Set<Integer> seen = new HashSet<>();
+        Set<Integer> duplicates = new HashSet<>();
+
+        for (int num : a) {
+            if (!seen.add(num)) {
+                duplicates.add(num);
+            }
+        }
+
+        if (duplicates.isEmpty()) {
+            System.out.println("There is no duplicate number.");
+        } else {
+            System.out.println("Duplicate numbers are: " + duplicates);
+        }
+	 */
+		
+		//4) Find the smallest and largest number in Array
+		/*
+		 * int[] a = {0, 1, 2, 3, 4, 5, 6, 8, 7,10,12,0};
+		 * 
+		 * int smallest = a[0]; int largest = a[0];
+		 * 
+		 * for (int i = 1; i < a.length; i++) { if (a[i] < smallest) { smallest = a[i];
+		 * } if (a[i] > largest) { largest = a[i]; } }
+		 * 
+		 * System.out.println("Smallest: " + smallest); System.out.println("Largest: " +
+		 * largest);
+		 */
+		
+		//5) Sorting an Array in assending order
+		/*
+		 * int[] arr = {7, 1, 2, 3, 4, 5, 6, 8, 7}; int n = arr.length;
+		 * 
+		 * for (int i = 0; i < n ; i++) { for (int j = 0; j < n -1 - i; j++) { if
+		 * (arr[j] > arr[j + 1]) { // Swap arr[j] and arr[j+1] int temp = arr[j]; arr[j]
+		 * = arr[j + 1]; arr[j + 1] = temp; } } }
+		 * 
+		 * System.out.print("Sorted Array (Ascending): "); //Sorted Array (Ascending): 1
+		 * 2 3 4 5 6 7 7 8 for (int num : arr) { System.out.print(num + " "); }
+		 */
+		
+        // 6) for sorting in descending order
+		/*
+		 * for (int i = 0; i < n - 1; i++) { for (int j = 0; j < n - 1 - i; j++) { if
+		 * (arr[j] < arr[j + 1]) { // Swap for descending order int temp = arr[j];
+		 * arr[j] = arr[j + 1]; arr[j + 1] = temp; } } }
+		 */
+		
+		//7) Remove duplicates from Array
+		/*Approach 1
+		 * int[] arr = {1, 2, 2, 3, 4, 4, 5}; Set set = new HashSet<>(); // Set will not
+		 * allow duplicate values by default for (int num : arr) { set.add(num); }
+		 * System.out.println("Unique Elements: " +set);
+		 */
+
+                  //Approach 2:- Using Stramps which refer to an Streams API
+		
+		 Set<Integer> set=Arrays.stream(a).boxed().collect(Collectors.toSet());
+		
+		 System.out.println(set);
+		
+		
+		//8) Factorial Logic
+		/*
+		 * int num=6; long factorial = 1; for (int i = 1; i <= num; i++) { factorial *=
+		 * i; } System.out.println(factorial);
+		 */
+		
+		//9) Fibanoci series
+		/*
+		 * int n = 10; // Number of terms in the series int first = 0, second = 1;
+		 * 
+		 * System.out.print("Fibonacci Series up to " + n + " terms: ");
+		 * 
+		 * for (int i = 1; i <= n; i++) { System.out.print(first + " ");
+		 * 
+		 * // Calculate next term int next = first + second; first = second; second =
+		 * next; }
+		 */
+
+               //10) I have a 2 numbers I need to identify the largest number without using if statement
+		
+		int a=9, b=7;
+		
+		System.out.println("The largest Number is"+(a>b?a:b)); //Ternary operator
+
+11) //Find How may character are in upper case and how many are in Lower case in a string
+		
+		String s="WelCome To Java World";
+		
+		char ch[]=s.toCharArray();
+		
+		int uppercasecount=0;
+		
+		int Lowecasecount=0;
+		
+		for(int i=0; i<s.length();i++) {
+			
+			if(ch[i]>='a' && ch[i]<='z') {
+				
+				Lowecasecount++;
+				
+			}
+			else if(ch[i]>='A' && ch[i]<='Z') {
+				uppercasecount++;
+			}
+			
+			
+		}
+		System.out.println("Lower case charater in a string are "+Lowecasecount);
+		
+		System.out.println("Upper case charater in a string are "+uppercasecount);
+
+
+
+**Part 1: String Programs (1–10)**:
+
+---
+
+### 🔹 **1. Reverse a String**
+
+```java
+public class ReverseString {
+    public static void main(String[] args) {
+        String str = "Automation";
+        String reversed = "";
+        for (int i = str.length() - 1; i >= 0; i--) {
+            reversed += str.charAt(i);
+        }
+        System.out.println("Reversed String: " + reversed);
+    }
+}
+```
+
+---
+
+### 🔹 **2. Check if a String is Anagram**
+
+```java
+import java.util.Arrays;
+
+public class AnagramCheck {
+    public static void main(String[] args) {
+        String s1 = "listen";
+        String s2 = "silent";
+        char[] a = s1.toCharArray();
+        char[] b = s2.toCharArray();
+        Arrays.sort(a);
+        Arrays.sort(b);
+        System.out.println(Arrays.equals(a, b) ? "Anagram" : "Not an Anagram");
+    }
+}
+```
+
+---
+
+### 🔹 **3. Count Vowels and Consonants**
+
+```java
+public class VowelsConsonants {
+    public static void main(String[] args) {
+        String str = "Welcome to Java";
+        int vowels = 0, consonants = 0;
+        str = str.toLowerCase();
+        for (char ch : str.toCharArray()) {
+            if (ch >= 'a' && ch <= 'z') {
+                if ("aeiou".indexOf(ch) != -1) vowels++;
+                else consonants++;
+            }
+        }
+        System.out.println("Vowels: " + vowels + ", Consonants: " + consonants);
+    }
+}
+
+
+---
+
+### 🔹 **4. Remove All Whitespace from a String**
+
+```java
+public class RemoveWhitespace {
+    public static void main(String[] args) {
+        String input = " Java   Automation ";
+        String result = input.replaceAll("\\s+", "");
+        System.out.println("Result: " + result);
+    }
+}
+```
+
+---
+
+### 🔹 **5. Find Duplicate Characters**
+
+```java
+import java.util.HashMap;
+
+public class DuplicateChars {
+    public static void main(String[] args) {
+        String str = "programming";
+        HashMap<Character, Integer> map = new HashMap<>();
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+        for (char ch : map.keySet()) {
+            if (map.get(ch) > 1) {
+                System.out.println("Duplicate: " + ch);
+            }
+        }
+    }
+}
+```
+
+---
+
+### 🔹 **6. First Non-Repeated Character**
+
+```java
+import java.util.LinkedHashMap;
+
+public class FirstUniqueChar {
+    public static void main(String[] args) {
+        String str = "aabbccdef";
+        LinkedHashMap<Character, Integer> map = new LinkedHashMap<>();
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+        for (char ch : map.keySet()) {
+            if (map.get(ch) == 1) {
+                System.out.println("First non-repeated character: " + ch);
+                break;
+            }
+        }
+    }
+}
+```
+
+---
+
+### 🔹 **7. Check if String Contains Only Digits**
+
+```java
+public class DigitCheck {
+    public static void main(String[] args) {
+        String s = "12345";
+        System.out.println(s.matches("\\d+") ? "Only digits" : "Contains non-digit characters");
+    }
+}
+```
+
+---
+
+### 🔹 **8. Replace Each Occurrence of Character**
+
+```java
+public class ReplaceChar {
+    public static void main(String[] args) {
+        String input = "Selenium";
+        String result = input.replace("e", "E");
+        System.out.println("Updated String: " + result);
+    }
+}
+```
+
+---
+
+### 🔹 **9. Check if Strings are Rotations of Each Other**
+
+```java
+public class StringRotation {
+    public static void main(String[] args) {
+        String s1 = "ABCD";
+        String s2 = "CDAB";
+        if (s1.length() == s2.length()) {
+            String s3 = s1 + s1;
+            System.out.println(s3.contains(s2) ? "Rotations" : "Not Rotations");
+        } else {
+            System.out.println("Not Rotations");
+        }
+    }
+}
+```
+
+---
+
+### 🔹 **10. Count Character Occurrences**
+
+```java
+import java.util.HashMap;
+
+public class CharCount {
+    public static void main(String[] args) {
+        String str = "Java";
+        HashMap<Character, Integer> map = new HashMap<>();
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+        System.out.println(map);
+    }
+}
+```
+
+**Array-related logic**, 
+---
+
+## ✅ **11. Rotate Array to Left by k Positions**
+
+```java
+import java.util.Arrays;
+
+public class LeftRotateArray {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5};
+        int k = 2; // left rotate by 2
+
+        for (int i = 0; i < k; i++) {
+            int first = arr[0];
+            for (int j = 0; j < arr.length - 1; j++) {
+                arr[j] = arr[j + 1];
+            }
+            arr[arr.length - 1] = first;
+        }
+        System.out.println("Left Rotated: " + Arrays.toString(arr));
+    }
+}
+```
+
+---
+
+## ✅ **12. Rotate Array to Right by k Positions**
+
+```java
+import java.util.Arrays;
+
+public class RightRotateArray {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5};
+        int k = 2; // right rotate by 2
+
+        for (int i = 0; i < k; i++) {
+            int last = arr[arr.length - 1];
+            for (int j = arr.length - 1; j > 0; j--) {
+                arr[j] = arr[j - 1];
+            }
+            arr[0] = last;
+        }
+        System.out.println("Right Rotated: " + Arrays.toString(arr));
+    }
+}
+```
+
+---
+
+## ✅ **13. Find Second Largest Number in Array**
+
+```java
+public class SecondLargest {
+    public static void main(String[] args) {
+        int[] a = {4, 1, 5, 3, 2};
+        int largest = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+
+        for (int num : a) {
+            if (num > largest) {
+                second = largest;
+                largest = num;
+            } else if (num > second && num != largest) {
+                second = num;
+            }
+        }
+        System.out.println("Second Largest: " + second);
+    }
+}
+```
+
+---
+
+## ✅ **14. Find Second Smallest Number**
+
+```java
+public class SecondSmallest {
+    public static void main(String[] args) {
+        int[] a = {5, 3, 1, 2, 4};
+        int smallest = Integer.MAX_VALUE;
+        int second = Integer.MAX_VALUE;
+
+        for (int num : a) {
+            if (num < smallest) {
+                second = smallest;
+                smallest = num;
+            } else if (num < second && num != smallest) {
+                second = num;
+            }
+        }
+        System.out.println("Second Smallest: " + second);
+    }
+}
+```
+
+---
+
+## ✅ **15. Merge Two Arrays**
+
+```java
+import java.util.Arrays;
+
+public class MergeArrays {
+    public static void main(String[] args) {
+        int[] a = {1, 3, 5};
+        int[] b = {2, 4, 6};
+        int[] merged = new int[a.length + b.length];
+
+        System.arraycopy(a, 0, merged, 0, a.length);
+        System.arraycopy(b, 0, merged, a.length, b.length);
+
+        System.out.println("Merged Array: " + Arrays.toString(merged));
+    }
+}
+```
+
+---
+
+## ✅ **16. Find Common Elements in Two Arrays**
+
+```java
+import java.util.HashSet;
+
+public class CommonElements {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 5, 6};
+        int[] b = {3, 4, 5, 7};
+
+        HashSet<Integer> set = new HashSet<>();
+        for (int i : a) set.add(i);
+
+        System.out.print("Common Elements: ");
+        for (int j : b) {
+            if (set.contains(j)) {
+                System.out.print(j + " ");
+            }
+        }
+    }
+}
+```
+
+---
+
+## ✅ **17. Move All Zeros to End**
+
+```java
+import java.util.Arrays;
+
+public class MoveZeros {
+    public static void main(String[] args) {
+        int[] arr = {1, 0, 2, 0, 4, 0, 5};
+        int index = 0;
+
+        for (int i : arr) {
+            if (i != 0) {
+                arr[index++] = i;
+            }
+        }
+        while (index < arr.length) {
+            arr[index++] = 0;
+        }
+
+        System.out.println("After moving zeros: " + Arrays.toString(arr));
+    }
+}
+
+
+## ✅ **18. Separate Positive and Negative Numbers**
+
+```java
+import java.util.Arrays;
+
+public class SeparatePosNeg {
+    public static void main(String[] args) {
+        int[] arr = {1, -2, 3, -4, 5};
+        int[] result = new int[arr.length];
+        int index = 0;
+
+        for (int i : arr) {
+            if (i < 0) result[index++] = i;
+        }
+        for (int i : arr) {
+            if (i >= 0) result[index++] = i;
+        }
+
+        System.out.println("Separated: " + Arrays.toString(result));
+    }
+}
+```
+
+---
+
+## ✅ **19. Count Frequency of Each Element**
+
+```java
+import java.util.HashMap;
+
+public class ElementFrequency {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 2, 3, 1, 4, 2};
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for (int num : arr) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+
+        System.out.println("Frequencies: " + map);
+    }
+}
+```
+
+---
+
+## ✅ **20. Find Pair with Given Sum**
+
+```java
+import java.util.HashSet;
+
+public class PairWithSum {
+    public static void main(String[] args) {
+        int[] arr = {1, 4, 6, 2, 3};
+        int sum = 5;
+        HashSet<Integer> set = new HashSet<>();
+
+        for (int num : arr) {
+            int target = sum - num;
+            if (set.contains(target)) {
+                System.out.println("Pair: (" + num + ", " + target + ")");
+            }
+            set.add(num);
+        }
+    }
+}
+```
+
+---
+**numbers, strings, and logical thinking**
+---
+
+### ✅ **21. Check if a Number is Prime**
+
+```java
+public class PrimeCheck {
+    public static void main(String[] args) {
+        int num = 17;
+        boolean isPrime = true;
+
+        if (num <= 1) isPrime = false;
+
+        for (int i = 2; i <= num / 2; i++) {
+            if (num % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+
+        System.out.println(num + " is Prime? " + isPrime);
+    }
+}
+```
+
+---
+
+### ✅ **22. Count Digits in a Number**
+
+```java
+public class CountDigits {
+    public static void main(String[] args) {
+        int num = 12345;
+        int count = 0;
+
+        while (num != 0) {
+            num /= 10;
+            count++;
+        }
+
+        System.out.println("Total Digits: " + count);
+    }
+}
+```
+
+---
+
+### ✅ **23. Reverse a Number**
+
+```java
+public class ReverseNumber {
+    public static void main(String[] args) {
+        int num = 1234;
+        int rev = 0;
+
+        while (num != 0) {
+            int digit = num % 10;
+            rev = rev * 10 + digit;
+            num /= 10;
+        }
+
+        System.out.println("Reversed: " + rev);
+    }
+}
+```
+
+---
+
+### ✅ **24. Sum of Digits in a Number**
+
+```java
+public class SumOfDigits {
+    public static void main(String[] args) {
+        int num = 1234;
+        int sum = 0;
+
+        while (num != 0) {
+            sum += num % 10;
+            num /= 10;
+        }
+
+        System.out.println("Sum of digits: " + sum);
+    }
+}
+```
+
+---
+
+### ✅ **25. Armstrong Number**
+
+```java
+public class ArmstrongCheck {
+    public static void main(String[] args) {
+        int num = 153, temp = num, sum = 0;
+
+        while (temp != 0) {
+            int digit = temp % 10;
+            sum += Math.pow(digit, 3);
+            temp /= 10;
+        }
+
+        System.out.println(num + " is Armstrong? " + (sum == num));
+    }
+}
+```
+
+---
+
+### ✅ **26. Count Even and Odd Digits in Number**
+
+```java
+public class EvenOddDigits {
+    public static void main(String[] args) {
+        int num = 1234567;
+        int even = 0, odd = 0;
+
+        while (num != 0) {
+            int digit = num % 10;
+            if (digit % 2 == 0) even++;
+            else odd++;
+            num /= 10;
+        }
+
+        System.out.println("Even Digits: " + even);
+        System.out.println("Odd Digits: " + odd);
+    }
+}
+```
+
+---
+
+### ✅ **27. Swap Two Numbers Without Temp Variable**
+
+```java
+public class SwapNumbers {
+    public static void main(String[] args) {
+        int a = 10, b = 20;
+
+        a = a + b;
+        b = a - b;
+        a = a - b;
+
+        System.out.println("a = " + a + ", b = " + b);
+    }
+}
+```
+
+---
+
+### ✅ **28. Check if Number is Perfect Number**
+
+> A number is perfect if sum of its divisors (excluding itself) is equal to the number
+> Ex: 28 = 1 + 2 + 4 + 7 + 14
+
+```java
+public class PerfectNumber {
+    public static void main(String[] args) {
+        int num = 28, sum = 0;
+
+        for (int i = 1; i <= num / 2; i++) {
+            if (num % i == 0)
+                sum += i;
+        }
+
+        System.out.println(num + " is Perfect? " + (sum == num));
+    }
+}
+```
+
+---
+
+### ✅ **29. Count Number of Vowels and Consonants**
+
+```java
+public class VowelConsonantCount {
+    public static void main(String[] args) {
+        String str = "Welcome to Java";
+        int vowels = 0, consonants = 0;
+
+        str = str.toLowerCase().replaceAll(" ", "");
+
+        for (char ch : str.toCharArray()) {
+            if (ch >= 'a' && ch <= 'z') {
+                if ("aeiou".indexOf(ch) >= 0) vowels++;
+                else consonants++;
+            }
+        }
+
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Consonants: " + consonants);
+    }
+}
+```
+
+---
+
+### ✅ **30. Remove All White Spaces From String**
+
+```java
+public class RemoveWhiteSpaces {
+    public static void main(String[] args) {
+        String input = "   Java   Automation     Tester  ";
+        String result = input.replaceAll("\\s+", "");
+        System.out.println("After removing whitespaces: " + result);
+    }
+}
+```
+
+---
+**Java problem-solving skills**
+---
+
+### ✅ **31. Remove Duplicate Characters from a String**
+
+```java
+public class RemoveDuplicateChars {
+    public static void main(String[] args) {
+        String input = "automation";
+        String result = "";
+
+        for (int i = 0; i < input.length(); i++) {
+            char ch = input.charAt(i);
+            if (result.indexOf(ch) == -1) {
+                result += ch;
+            }
+        }
+
+        System.out.println("After removing duplicates: " + result);
+    }
+}
+```
+
+---
+
+### ✅ **32. Reverse Each Word in a Sentence**
+
+```java
+public class ReverseEachWord {
+    public static void main(String[] args) {
+        String input = "Java Selenium Automation";
+        String[] words = input.split(" ");
+        StringBuilder result = new StringBuilder();
+
+        for (String word : words) {
+            result.append(new StringBuilder(word).reverse()).append(" ");
+        }
+
+        System.out.println("Reversed each word: " + result.toString().trim());
+    }
+}
+```
+
+---
+
+### ✅ **33. Count Occurrences of Each Character in String**
+
+```java
+import java.util.*;
+
+public class CharFrequency {
+    public static void main(String[] args) {
+        String input = "testautomation";
+        Map<Character, Integer> map = new HashMap<>();
+
+        for (char ch : input.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        System.out.println("Character frequencies: " + map);
+    }
+}
+```
+
+---
+
+### ✅ **34. Find All Pairs in Array Whose Sum is a Given Number**
+
+```java
+public class PairsWithSum {
+    public static void main(String[] args) {
+        int[] arr = {2, 4, 3, 5, 6, -2, 4, 7, 8, 9};
+        int target = 7;
+
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] + arr[j] == target) {
+                    System.out.println(arr[i] + " + " + arr[j] + " = " + target);
+                }
+            }
+        }
+    }
+}
+```
+
+---
+
+### ✅ **35. Print All Permutations of a String**
+
+```java
+public class StringPermutations {
+    public static void main(String[] args) {
+        permute("abc", "");
+    }
+
+    static void permute(String str, String ans) {
+        if (str.length() == 0) {
+            System.out.println(ans);
+            return;
+        }
+
+        for (int i = 0; i < str.length(); i++) {
+            permute(str.substring(0, i) + str.substring(i + 1), ans + str.charAt(i));
+        }
+    }
+}
+```
+
+---
+
+### ✅ **36. Reverse a Sentence Word by Word**
+
+```java
+public class ReverseSentence {
+    public static void main(String[] args) {
+        String input = "Selenium is powerful";
+        String[] words = input.split(" ");
+
+        for (int i = words.length - 1; i >= 0; i--) {
+            System.out.print(words[i] + " ");
+        }
+    }
+}
+```
+
+---
+
+### ✅ **37. Check Whether a String is Rotation of Another**
+
+```java
+public class StringRotation {
+    public static void main(String[] args) {
+        String s1 = "JavaJ2EE";
+        String s2 = "J2EEJava";
+
+        boolean isRotation = (s1.length() == s2.length()) && ((s1 + s1).contains(s2));
+        System.out.println("Is rotation? " + isRotation);
+    }
+}
+```
+
+---
+
+### ✅ **38. Count Words in a String**
+
+```java
+public class WordCount {
+    public static void main(String[] args) {
+        String sentence = "Automation with Java and Selenium";
+        String[] words = sentence.trim().split("\\s+");
+
+        System.out.println("Word count: " + words.length);
+    }
+}
+```
+
+---
+
+### ✅ **39. Replace Each Vowel in a String With '\*‘**
+
+```java
+public class ReplaceVowels {
+    public static void main(String[] args) {
+        String input = "Selenium Automation";
+        String output = input.replaceAll("[aeiouAEIOU]", "*");
+        System.out.println("Output: " + output);
+    }
+}
+```
+
+---
+
+### ✅ **40. Sum of Even and Odd Elements in Array**
+
+```java
+public class SumEvenOdd {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 4, 5, 6, 7};
+        int evenSum = 0, oddSum = 0;
+
+        for (int num : arr) {
+            if (num % 2 == 0) evenSum += num;
+            else oddSum += num;
+        }
+
+        System.out.println("Even sum: " + evenSum);
+        System.out.println("Odd sum: " + oddSum);
+    }
+}
+```
+
+**logic, patterns, string, and Java concepts**
+
+### ✅ **41. Count the Occurrence of Each Word in a Sentence**
+
+```java
+import java.util.*;
+
+public class WordFrequency {
+    public static void main(String[] args) {
+        String sentence = "Java Selenium Java Automation Selenium";
+        String[] words = sentence.split(" ");
+        Map<String, Integer> map = new HashMap<>();
+
+        for (String word : words) {
+            map.put(word, map.getOrDefault(word, 0) + 1);
+        }
+
+        System.out.println("Word Frequencies: " + map);
+    }
+}
+```
+
+---
+
+### ✅ **42. Find First Non-Repeated Character in a String**
+
+```java
+import java.util.*;
+
+public class FirstUniqueChar {
+    public static void main(String[] args) {
+        String str = "aabbcddee";
+        LinkedHashMap<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() == 1) {
+                System.out.println("First non-repeated character: " + entry.getKey());
+                break;
+            }
+        }
+    }
+}
+```
+
+---
+
+### ✅ **43. Reverse an Integer Array**
+
+```java
+import java.util.Arrays;
+
+public class ReverseArray {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40};
+        int n = arr.length;
+
+        for (int i = 0; i < n / 2; i++) {
+            int temp = arr[i];
+            arr[i] = arr[n - i - 1];
+            arr[n - i - 1] = temp;
+        }
+
+        System.out.println("Reversed Array: " + Arrays.toString(arr));
+    }
+}
+```
+
+---
+
+### ✅ **44. Check if a Number is a Palindrome (Without String Conversion)**
+
+```java
+public class PalindromeNumber {
+    public static void main(String[] args) {
+        int num = 121, rev = 0, temp = num;
+
+        while (temp > 0) {
+            int digit = temp % 10;
+            rev = rev * 10 + digit;
+            temp /= 10;
+        }
+
+        System.out.println(num + " is Palindrome? " + (num == rev));
+    }
+}
+```
+
+---
+
+### ✅ **45. Check Whether Array is Sorted (Ascending Order)**
+
+```java
+public class IsArraySorted {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5};
+        boolean isSorted = true;
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < arr[i - 1]) {
+                isSorted = false;
+                break;
+            }
+        }
+
+        System.out.println("Is array sorted? " + isSorted);
+    }
+}
+```
+
+---
+
+### ✅ **46. Print All Duplicate Characters in String**
+
+```java
+import java.util.*;
+
+public class DuplicateChars {
+    public static void main(String[] args) {
+        String str = "automation";
+        Map<Character, Integer> map = new HashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        System.out.print("Duplicate characters: ");
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() > 1)
+                System.out.print(entry.getKey() + " ");
+        }
+    }
+}
+```
+
+---
+
+### ✅ **47. Find the Second Largest Number in Array**
+
+```java
+public class SecondLargest {
+    public static void main(String[] args) {
+        int[] arr = {1, 8, 3, 9, 4};
+        int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+
+        for (int num : arr) {
+            if (num > first) {
+                second = first;
+                first = num;
+            } else if (num > second && num != first) {
+                second = num;
+            }
+        }
+
+        System.out.println("Second Largest: " + second);
+    }
+}
+```
+
+---
+
+### ✅ **48. Find the Missing Number from a Sequence**
+
+```java
+public class MissingNumber {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 5, 6};
+        int n = 6; // Total numbers expected
+        int expectedSum = n * (n + 1) / 2;
+
+        int actualSum = 0;
+        for (int num : arr) {
+            actualSum += num;
+        }
+
+        System.out.println("Missing number: " + (expectedSum - actualSum));
+    }
+}
+```
+
+---
+
+### ✅ **49. Count Letters, Digits & Special Characters in a String**
+
+```java
+public class CountChars {
+    public static void main(String[] args) {
+        String str = "Test123@#Automation";
+        int letters = 0, digits = 0, special = 0;
+
+        for (char ch : str.toCharArray()) {
+            if (Character.isLetter(ch)) letters++;
+            else if (Character.isDigit(ch)) digits++;
+            else special++;
+        }
+
+        System.out.println("Letters: " + letters + ", Digits: " + digits + ", Special: " + special);
+    }
+}
+```
+
+---
+
+### ✅ **50. Check Whether a String is Pangram**
+
+> A pangram contains every letter of the alphabet at least once.
+
+```java
+import java.util.*;
+
+public class PangramCheck {
+    public static void main(String[] args) {
+        String str = "The quick brown fox jumps over a lazy dog".toLowerCase();
+        Set<Character> set = new HashSet<>();
+
+        for (char ch : str.toCharArray()) {
+            if (ch >= 'a' && ch <= 'z') set.add(ch);
+        }
+
+        System.out.println("Is Pangram? " + (set.size() == 26));
+    }
+}
+```
+
+focusing on logical building blocks, Java handling, and practical coding logic 
+---
+
+### ✅ **51. Swap Two Numbers Without Using a Temporary Variable**
+
+```java
+public class SwapNumbers {
+    public static void main(String[] args) {
+        int a = 10, b = 20;
+        a = a + b; // a = 30
+        b = a - b; // b = 10
+        a = a - b; // a = 20
+
+        System.out.println("a = " + a + ", b = " + b);
+    }
+}
+```
+
+---
+
+### ✅ **52. Print Pyramid Pattern**
+
+```java
+public class PyramidPattern {
+    public static void main(String[] args) {
+        int rows = 5;
+
+        for(int i = 1; i <= rows; i++) {
+            for(int j = i; j < rows; j++)
+                System.out.print(" ");
+            for(int k = 1; k <= (2*i -1); k++)
+                System.out.print("*");
+            System.out.println();
+        }
+    }
+}
+```
+
+---
+
+### ✅ **53. Count Vowels and Consonants in a String**
+
+```java
+public class VowelsConsonants {
+    public static void main(String[] args) {
+        String str = "AutomationEngineers";
+        int vowels = 0, consonants = 0;
+
+        str = str.toLowerCase();
+        for (char ch : str.toCharArray()) {
+            if (ch >= 'a' && ch <= 'z') {
+                if ("aeiou".indexOf(ch) != -1)
+                    vowels++;
+                else
+                    consonants++;
+            }
+        }
+
+        System.out.println("Vowels: " + vowels + ", Consonants: " + consonants);
+    }
+}
+```
+
+---
+
+### ✅ **54. Check if a Given Number is Prime**
+
+```java
+public class PrimeCheck {
+    public static void main(String[] args) {
+        int num = 17;
+        boolean isPrime = true;
+
+        for (int i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+
+        System.out.println(num + " is Prime? " + isPrime);
+    }
+}
+```
+
+---
+
+### ✅ **55. Reverse a Sentence Word by Word**
+
+```java
+public class ReverseWords {
+    public static void main(String[] args) {
+        String sentence = "Java is fun";
+        String[] words = sentence.split(" ");
+        StringBuilder reversed = new StringBuilder();
+
+        for(int i = words.length - 1; i >= 0; i--) {
+            reversed.append(words[i]).append(" ");
+        }
+
+        System.out.println("Reversed Sentence: " + reversed.toString().trim());
+    }
+}
+```
+
+---
+
+### ✅ **56. Convert Roman Numeral to Integer**
+
+```java
+import java.util.*;
+
+public class RomanToInteger {
+    public static void main(String[] args) {
+        String s = "IX";
+        Map<Character, Integer> map = Map.of(
+            'I', 1, 'V', 5, 'X', 10, 'L', 50,
+            'C', 100, 'D', 500, 'M', 1000);
+
+        int result = 0;
+        for (int i = 0; i < s.length(); i++) {
+            int val = map.get(s.charAt(i));
+            if (i + 1 < s.length() && val < map.get(s.charAt(i + 1)))
+                result -= val;
+            else
+                result += val;
+        }
+
+        System.out.println("Integer: " + result);
+    }
+}
+```
+
+---
+
+### ✅ **57. Convert Integer to Roman Numeral**
+
+```java
+public class IntegerToRoman {
+    public static void main(String[] args) {
+        int num = 58;
+        int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+        String[] roman = 
+           {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+
+        StringBuilder result = new StringBuilder();
+
+        for(int i = 0; i < values.length; i++) {
+            while(num >= values[i]) {
+                num -= values[i];
+                result.append(roman[i]);
+            }
+        }
+
+        System.out.println("Roman Numeral: " + result);
+    }
+}
+```
+
+---
+
+### ✅ **58. Count Number of Words in a String**
+
+```java
+public class CountWords {
+    public static void main(String[] args) {
+        String str = "Selenium is an open source tool";
+        String[] words = str.trim().split("\\s+");
+
+        System.out.println("Number of words: " + words.length);
+    }
+}
+```
+
+---
+
+### ✅ **59. Sum of Digits in an Integer**
+
+```java
+public class SumOfDigits {
+    public static void main(String[] args) {
+        int num = 12345;
+        int sum = 0;
+
+        while (num != 0) {
+            sum += num % 10;
+            num /= 10;
+        }
+
+        System.out.println("Sum of digits: " + sum);
+    }
+}
+```
+
+---
+
+### ✅ **60. Count Number of Occurrences of Each Character**
+
+```java
+import java.util.*;
+
+public class CharacterFrequency {
+    public static void main(String[] args) {
+        String str = "Java";
+        Map<Character, Integer> map = new HashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        System.out.println("Character Frequencies: " + map);
+    }
+}
+
+
+
+
+
+
+
+		

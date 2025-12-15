@@ -1,0 +1,63 @@
+1) Implicit wait
+
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+2) Waiting for an element to be visible
+
+ WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+ Waiting for an element to be visible
+
+WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("elementID")));
+
+3) Scroll to a Specific Web Element
+
+WebElement element = driver.findElement(By.id("elementID"));
+js.executeScript("arguments[0].scrollIntoView(true);", element);
+
+4) import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WindowType;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.Set;
+
+public class TabSwitchingExample {
+    public static void main(String[] args) throws InterruptedException {
+        // Set up WebDriver
+        WebDriver driver = new ChromeDriver();
+
+        // Open first tab and navigate to Google
+        driver.get("https://www.google.com");
+        String parentTab = driver.getWindowHandle(); // Store the first tab handle
+        System.out.println("Parent Tab Handle: " + parentTab);
+
+        // Open a new tab
+        WebDriver newTab = driver.switchTo().newWindow(WindowType.TAB);
+        newTab.get("https://www.bing.com"); // Navigate to Bing
+
+        // Wait for 2 seconds
+        Thread.sleep(2000);
+
+        // Get all window handles
+        Set<String> allTabs = driver.getWindowHandles();
+        for (String tab : allTabs) {
+            if (!tab.equals(parentTab)) {
+                driver.switchTo().window(tab); // Switch to new tab
+                break;
+            }
+        }
+
+        // Perform some actions in the new tab
+        System.out.println("Switched to new tab: " + driver.getTitle());
+
+        // Switch back to the original tab
+        driver.switchTo().window(parentTab);
+        System.out.println("Switched back to parent tab: " + driver.getTitle());
+
+        // Close all tabs
+        driver.quit();
+    }
+}
+
+
+

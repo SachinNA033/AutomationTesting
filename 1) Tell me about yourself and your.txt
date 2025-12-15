@@ -1,0 +1,34 @@
+1) Tell me about yourself and your role in project.
+
+2) How do you choose the Framework for Automation
+
+3) Why do we use relative xpath
+
+4) what is the difference between WebDriver driver=new ChromeDriver(); and ChromeDriver driver= new ChromeDriver();
+
+5) What is the difference between Agile, Scrum and Kanban
+
+Scrum iterative and incremental process
+
+
+Scrum and Kanban are both Agile methodologies used for software development and project management, but they differ in structure, approach, and workflow. Here's a comparison:  
+
+| Feature         | **Scrum** 🏆 | **Kanban** 📌 |
+|---------------|------------|------------|
+| **Approach**  | Iterative and incremental | Continuous workflow |
+| **Roles**     | Defined roles: Scrum Master, Product Owner, Development Team | No predefined roles, flexible team structure |
+| **Iterations** | Work is divided into **sprints** (usually 2-4 weeks) | Work is **continuous**, no fixed iterations |
+| **Work Items** | Pulled into a **Sprint Backlog** and completed within a sprint | Work items are managed in a **Kanban board** and pulled as needed |
+| **Change Flexibility** | Changes are **not allowed** mid-sprint | Changes can be made **anytime** |
+| **Meetings** | Daily stand-ups, Sprint Planning, Sprint Review, and Retrospective | Daily stand-ups optional, focus on continuous flow |
+| **Work in Progress (WIP) Limits** | No strict WIP limits, but sprint backlog controls workload | Uses **WIP limits** to prevent overloading |
+| **Best For** | Teams working on complex projects needing structured planning | Teams needing flexibility and a continuous workflow |
+
+### **When to Use Scrum vs. Kanban?**
+- **Use Scrum** when you need structure, time-boxed iterations, and well-defined roles.  
+- **Use Kanban** when work needs to flow continuously without strict time limits.  
+
+
+
+6) Write a Java Program to check how many time the character is occurring in a name
+
